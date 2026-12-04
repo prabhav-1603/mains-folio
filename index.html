@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#772f37">
+  <meta name="description" content="Explore Civil Services Mains previous-year questions by examination year, General Studies paper and syllabus topic.">
+  <title>Mains Folio · The Question Archive</title>
+  <link rel="icon" href="folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="archive.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to questions</a>
+<header class="mast">
+ <div class="frame mast-inner">
+  <a class="brand" href="#years"><img src="folio.svg" width="37" height="37" alt="">Mains <em>Folio</em></a>
+  <nav aria-label="Main navigation"><a id="yearNav" href="#years">Year archive</a><a id="topicNav" href="#topics">Syllabus topics</a></nav>
+  <button class="search-button" id="searchBtn"><span class="lens" aria-hidden="true"></span><span>Search archive</span><kbd>/</kbd></button>
+ </div>
+</header>
+<section class="hero" aria-labelledby="heroTitle">
+ <div class="frame hero-inner">
+   <div class="hero-copy"><div class="eyebrow"><span class="rule"></span>UPSC Civil Services Examination</div>
+   <h1 id="heroTitle">The Mains<br><em>Question Archive</em></h1>
+   <p>Explore previous-year questions by exam year, paper and syllabus topic.</p></div>
+   <div class="engraving"><img src="parliament.webp" alt="An engraving-style illustration of the old Parliament House, New Delhi"><span>Parliament House, New Delhi</span></div>
+ </div>
+</section>
+<div class="band"><div class="frame band-inner"><span><i aria-hidden="true">▦</i><strong id="spanYears"></strong><small>Collection span</small></span><span><i aria-hidden="true">≡</i><strong id="numEntries"></strong><small>Question entries</small></span><span><i aria-hidden="true">§</i><strong>GS I–IV</strong><small>Syllabus index</small></span></div></div>
+<main id="collection" class="frame layout" tabindex="-1">
+ <aside id="sidebar" aria-label="Archive index"></aside>
+ <section class="reader" aria-label="Questions"><div id="readerTop"></div><div id="results" aria-live="polite"></div><div id="pager"></div></section>
+</main>
+<footer><div class="frame footer-inner"><span class="footer-brand">Mains <em>Folio</em></span><button id="aboutBtn" class="text-btn">About this collection</button></div></footer>
+<dialog id="searchDialog" aria-labelledby="searchTitle"><form id="searchForm"><div class="dialog-head"><h2 id="searchTitle">Search the archive</h2><button type="button" class="close" data-close aria-label="Close search">×</button></div><label for="searchTerm">Question text, year, paper or syllabus topic</label><div class="search-field"><input type="search" id="searchTerm" placeholder="e.g. federalism" required><button class="primary" type="submit">Search</button></div></form></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialog-head"><h2 id="aboutTitle">About the collection</h2><button class="close" data-close aria-label="Close details">×</button></div><p>Questions come from the supplied <em>4100Mains questions</em> compilation. Each entry gives its starting PDF page. Scanned English questions have been transcribed into selectable text.</p><p>The year archive follows the paper labels in the compilation. The syllabus index groups relevant questions under the four supplied General Studies syllabi, including older questions that fit a current topic. One question can appear under several topics.</p><p>Entry counts include separately indexed subquestions. Some older papers contain missing words, figures or tables in the source. Page references let you check the original wording. The 2008 Paper I scan skips Q2(h). Older statistics exercises and general-knowledge items without a syllabus match remain in the year archive.</p></dialog>
+<noscript>This archive needs JavaScript enabled to browse the questions.</noscript>
+</body></html>
