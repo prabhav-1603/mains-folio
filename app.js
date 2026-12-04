@@ -69,11 +69,14 @@ function questionCard(q,showYear) {
     const t=topicById.get(id);
     return link(route('topics',{gs:t.gs,topic:id}),t.title,false,'chip');
   }).join('');
-  article.innerHTML='<div class="q-top"><span class="q-num">Q. '+esc(q.number)+'</span><span class="q-paper">'+esc(q.paper)+'</span>'+(showYear?'<a class="q-year" href="'+esc(route('years',{year:q.year,paper:q.paper}))+'">'+q.year+'</a>':'')+'</div>'+
+  const source = q.sourceUrl
+    ? '<a class="source source-link" href="'+esc(q.sourceUrl)+(q.page?'#page='+q.page:'')+'" target="_blank" rel="noopener">UPSC paper'+(q.page?' · p. '+q.page:'')+'</a>'
+    : '<span class="source">PDF p. '+q.page+'</span>';
+  article.innerHTML='<div class="q-top"><span class="q-num">Q. '+esc(q.number)+'</span><span class="q-paper">'+esc(q.paper)+'</span>'+(q.examDetails?'<span class="q-paper">'+esc(q.examDetails)+'</span>':'')+(showYear?'<a class="q-year" href="'+esc(route('years',{year:q.year,paper:q.paper}))+'">'+q.year+'</a>':'')+'</div>'+
     (q.instruction?'<p class="instruction">'+esc(q.instruction)+'</p>':'')+
     '<div class="q-text">'+textWithTables(short)+'</div>'+
     (long?'<button class="more" aria-expanded="false">Read full question</button>':'')+
-    '<div class="q-foot">'+chips+'<span class="source">PDF p. '+q.page+'</span></div>'+
+    '<div class="q-foot">'+chips+source+'</div>'+
     (q.sourceNote?'<p class="source note">'+esc(q.sourceNote)+'</p>':'');
   const button=article.querySelector('.more');
   if (button) button.onclick=()=>{
